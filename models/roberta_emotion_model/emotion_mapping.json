@@ -1,0 +1,44 @@
+{
+  "emotion_to_id": {
+    "empty": 0,
+    "sadness": 1,
+    "enthusiasm": 2,
+    "neutral": 3,
+    "worry": 4,
+    "surprise": 5,
+    "love": 6,
+    "fun": 7,
+    "hate": 8,
+    "happiness": 9,
+    "boredom": 10,
+    "relief": 11,
+    "anger": 12
+  },
+  "id_to_emotion": {
+    "0": "empty",
+    "1": "sadness",
+    "2": "enthusiasm",
+    "3": "neutral",
+    "4": "worry",
+    "5": "surprise",
+    "6": "love",
+    "7": "fun",
+    "8": "hate",
+    "9": "happiness",
+    "10": "boredom",
+    "11": "relief",
+    "12": "anger"
+  },
+  "config": {
+    "model_name": "roberta-base",
+    "max_length": 128,
+    "batch_size": 16,
+    "num_epochs": 3,
+    "learning_rate": 2e-05,
+    "warmup_steps": 500,
+    "test_size": 0.2,
+    "seed": 42
+  },
+  "num_labels": 13,
+  "model_name": "roberta-base"
+}

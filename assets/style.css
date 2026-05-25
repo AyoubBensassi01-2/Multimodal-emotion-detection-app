@@ -1,0 +1,392 @@
+/* ─═══════════════════════════════════════════════════════════════
+   Unified Emotion App — Global Styles
+   Merged from Text-Emotion-Prediction + Image-Emotion-Recognition
+   ─═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+* {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* ── Dark Theme Base ────────────────────────────────────────────── */
+.stApp {
+    background: #0f0f1a;
+    color: #e8eaf6;
+}
+
+/* ── Typography ─────────────────────────────────────────────────── */
+.main-title {
+    font-size: 2.6rem;
+    font-weight: 800;
+    text-align: center;
+    color: #f8fafc;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.4rem;
+    line-height: 1.2;
+}
+
+.subtitle {
+    text-align: center;
+    color: #94a3b8;
+    font-size: 1.05rem;
+    margin-bottom: 2rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+.small-note {
+    color: #94a3b8;
+    font-size: 0.85rem;
+}
+
+/* ── Glass Cards ───────────────────────────────────────────────── */
+.glass-card {
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin: 0.8rem 0;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* ── Result Box (Text predictions) ─────────────────────────────── */
+.result-box {
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    padding: 1rem;
+    border-radius: 12px;
+    color: #f8fafc;
+    margin-top: 1rem;
+}
+
+/* ── Emotion Result Card ────────────────────────────────────────── */
+.emotion-result-card {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+    border-radius: 20px;
+    padding: 1.8rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.emotion-result-card::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: -30%;
+    width: 160%;
+    height: 160%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, transparent 60%);
+    animation: rotate 15s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.emotion-emoji-display {
+    font-size: 4.5rem;
+    margin-bottom: 0.6rem;
+    display: block;
+    position: relative;
+    z-index: 1;
+    animation: bounce 3s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-6px);
+    }
+}
+
+.emotion-name-display {
+    font-size: 1.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    position: relative;
+    z-index: 1;
+    color: #ffffff;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+.emotion-confidence-display {
+    font-size: 1.05rem;
+    margin-top: 0.6rem;
+    position: relative;
+    z-index: 1;
+    color: rgba(255, 255, 255, 0.85);
+    font-weight: 500;
+}
+
+/* ── Score Breakdown ───────────────────────────────────────────── */
+.score-breakdown {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 10px;
+    padding: 1rem;
+    margin: 0.5rem 0;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    transition: background 0.2s ease;
+}
+
+.score-breakdown:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.score-label-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.4rem;
+}
+
+.score-label-text {
+    font-weight: 600;
+    color: #e2e8f0;
+    font-size: 0.9rem;
+}
+
+.score-label-value {
+    font-weight: 700;
+    font-size: 0.85rem;
+}
+
+.score-track {
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+    height: 10px;
+    overflow: hidden;
+    position: relative;
+}
+
+.score-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.score-fill::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+    animation: shimmer 2.5s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+/* ── Upload Area ───────────────────────────────────────────────── */
+.upload-area {
+    border: 2px dashed rgba(99, 102, 241, 0.35);
+    border-radius: 14px;
+    padding: 2rem;
+    text-align: center;
+    background: rgba(99, 102, 241, 0.02);
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.upload-area:hover {
+    border-color: rgba(99, 102, 241, 0.7);
+    background: rgba(99, 102, 241, 0.06);
+}
+
+.image-preview-container {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.2);
+    transition: all 0.25s ease;
+}
+
+.image-preview-container:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Buttons ───────────────────────────────────────────────────── */
+.stButton > button {
+    background: #4f46e5 !important;
+    color: white !important;
+    border: none !important;
+    border-radius: 10px !important;
+    padding: 0.6rem 2rem !important;
+    font-weight: 600 !important;
+    font-size: 0.95rem !important;
+    transition: all 0.2s ease !important;
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.25) !important;
+    letter-spacing: 0.01em;
+}
+
+.stButton > button:hover {
+    background: #4338ca !important;
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 16px rgba(79, 70, 229, 0.35) !important;
+}
+
+.stButton > button:active {
+    transform: translateY(0) !important;
+}
+
+.secondary-btn > button {
+    background: transparent !important;
+    border: 1.5px solid rgba(79, 70, 229, 0.5) !important;
+    color: #818cf8 !important;
+    box-shadow: none !important;
+}
+
+.secondary-btn > button:hover {
+    background: rgba(79, 70, 229, 0.08) !important;
+    border-color: #6366f1 !important;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────────── */
+.css-1d391kg,
+[data-testid="stSidebar"] {
+    background: #0a0a14 !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.sidebar-title {
+    color: #818cf8;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.status-online {
+    color: #34d399;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+.status-offline {
+    color: #f87171;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+}
+
+/* ── Tabs ───────────────────────────────────────────────────────── */
+.stTabs [data-baseweb="tab-list"] {
+    gap: 6px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    padding: 0.4rem;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.stTabs [data-baseweb="tab"] {
+    color: #94a3b8 !important;
+    font-weight: 500;
+    border-radius: 8px;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+}
+
+.stTabs [aria-selected="true"] {
+    background: rgba(79, 70, 229, 0.15) !important;
+    color: #e0e7ff !important;
+    border: 1px solid rgba(79, 70, 229, 0.25) !important;
+    font-weight: 600;
+}
+
+/* ── Footer ────────────────────────────────────────────────────── */
+.dashboard-footer {
+    text-align: center;
+    padding: 2rem 0 1.2rem;
+    color: #64748b;
+    font-size: 0.8rem;
+    margin-top: 2.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    letter-spacing: 0.02em;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────────── */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .main-title {
+        font-size: 2rem;
+    }
+    .emotion-emoji-display {
+        font-size: 3.2rem;
+    }
+    .emotion-name-display {
+        font-size: 1.5rem;
+    }
+    .glass-card {
+        padding: 1.2rem;
+    }
+    .upload-area {
+        padding: 1.5rem;
+    }
+}

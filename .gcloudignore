@@ -1,0 +1,68 @@
+# ─═══════════════════════════════════════════════════════════════
+# Google Cloud Ignore — For Cloud Run / GKE deployments
+# ─═══════════════════════════════════════════════════════════════
+
+# Inherit from .dockerignore (shared rules)
+.dockerignore
+
+# ── Python ───────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# ── Virtual Environments ─────────────────────────────────────────
+.env
+.venv/
+env/
+venv/
+ENV/
+.venv
+
+# ── IDE & Editor ─────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# ── Git ──────────────────────────────────────────────────────────
+.git/
+.gitignore
+.gitattributes
+
+# ── CI/CD Configurations (not needed at runtime) ─────────────────
+.github/
+.gitlab-ci.yml
+.cloudbuild/
+
+# ── Tests & Documentation ────────────────────────────────────────
+tests/
+test_*.py
+*_test.py
+*.md
+README*
+LICENSE*
+CHANGELOG*
+
+# ── Model Weights — mount via Cloud Storage, not baked ───────────
+# Download at runtime via startup script or init container
+models/
+*.h5
+*.safetensors
+*.bin
+
+# ── Cache & Temp ─────────────────────────────────────────────────
+.cache/
+*.pyc
+*.log
+.streamlit/
+
+# ── OS Files ─────────────────────────────────────────────────────
+Thumbs.db
+.DS_Store
+
+# ── Local Config ─────────────────────────────────────────────────
+*.local.py
+local_settings.py
